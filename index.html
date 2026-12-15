@@ -1012,6 +1012,9 @@
         }
 
         .cert-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             background: var(--white);
             padding: var(--spacing-lg);
             border-radius: var(--radius-lg);
@@ -1066,6 +1069,13 @@
             color: var(--text-dark);
         }
 
+        .cert-equivalency {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.45;
+            margin-bottom: var(--spacing-xs);
+        }
+
         .cert-issuer {
             color: var(--text-light);
             font-size: 0.875rem;
@@ -1073,6 +1083,7 @@
         }
 
         .cert-verify {
+            margin-top: auto;
             color: var(--primary-color);
             text-decoration: none;
             font-size: 0.875rem;
@@ -1875,6 +1886,16 @@
             ],
             certifications: [
                 {
+                    name: "M.Tech in Computer Science",
+                    equivalency: "Equivalent to a Canadian master’s degree",
+                    issuer: "World Education Services (WES)",
+                    code: "",
+                    icon: "certs-icons/Verified International Academic Qualifications.png",
+                    iconAlt: "WES Verified International Academic Qualifications",
+                    verifyUrl: "https://www.credly.com/users/abdullah-cert",
+                    linkLabel: "View Credly profile"
+                },
+                {
                     name: "Certified Kubernetes Administrator",
                     issuer: " The Linux Foundation",
                     code: "CKA",
@@ -1928,13 +1949,6 @@
                     issuer: "Microsoft",
                     code: "AZ-900",
                     icon: "certs-icons/Microsoft Certified- Azure Fundamentals.png",
-                    verifyUrl: "https://www.credly.com/users/abdullah-cert"
-                },
-                {
-                    name: "Verified International Academic Qualifications",
-                    issuer: "Microsoft",
-                    code: "",
-                    icon: "certs-icons/Verified International Academic Qualifications.png",
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
                 },
                 {
@@ -2161,16 +2175,17 @@
                 certCard.style.transitionDelay = `${index * 50}ms`;
 
                 const iconHtml = cert.icon
-                    ? `<img src="${escapeHtml(cert.icon)}" alt="${escapeHtml(cert.name)} certification" class="cert-icon-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">`
+                    ? `<img src="${escapeHtml(cert.icon)}" alt="${escapeHtml(cert.iconAlt || cert.name + ' certification')}" class="cert-icon-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">`
                     : '';
 
                 certCard.innerHTML = `
                     ${iconHtml}
                     <div class="cert-icon" style="${cert.icon ? 'display: none;' : ''}"><i class="fas fa-certificate"></i></div>
                     <div class="cert-name">${escapeHtml(cert.name)}</div>
-                    <div class="cert-issuer">${escapeHtml(cert.issuer)}${cert.code ? ' | ' + escapeHtml(cert.code) : ''}</div>
+                    ${cert.equivalency ? `<div class="cert-equivalency">${escapeHtml(cert.equivalency)}</div>` : ''}
+                    <div class="cert-issuer">${cert.equivalency ? 'Evaluated by ' : ''}${escapeHtml(cert.issuer)}${cert.code ? ' | ' + escapeHtml(cert.code) : ''}</div>
                     <a href="${escapeHtml(cert.verifyUrl)}" class="cert-verify" target="_blank" rel="noopener noreferrer">
-                        <i class="fas fa-check-circle"></i> Verify
+                        <i class="fas ${cert.linkLabel ? 'fa-external-link-alt' : 'fa-check-circle'}" aria-hidden="true"></i> ${escapeHtml(cert.linkLabel || 'Verify')}
                     </a>
                 `;
                 container.appendChild(certCard);
