@@ -496,10 +496,11 @@
 
         .hero h1 {
             font-family: var(--font-heading);
-            font-size: clamp(2rem, 4.75vw, 5rem);
+            font-size: clamp(1.625rem, 3.55vw, 3.75rem);
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.15;
             letter-spacing: -0.03em;
+            text-wrap: balance;
             color: #fff;
         }
 
@@ -1387,7 +1388,7 @@
 
             .hero h1 {
                 grid-area: identity;
-                font-size: clamp(1.65rem, 8vw, 2.75rem);
+                font-size: clamp(1.375rem, 7vw, 2.5rem);
                 align-self: end;
             }
 
@@ -1666,15 +1667,16 @@
         const PORTFOLIO_CONFIG = {
             personal: {
                 name: "Mohammed Abdullah",
+                greeting: "Hi, I'm Abdullah 👋",
                 tagline: [
-                    "Cloud Solutions & DevOps Engineer",
-                    "Multi-Cloud Infrastructure Specialist",
-                    "Enterprise VoIP & UCaaS Engineer"
+                    "Cloud & DevOps Engineer",
+                    "Site Reliability",
+                    "Enterprise VoIP Engineer"
                 ],
                 about: [
-                    "I'm a Cloud & DevOps Engineer with 7+ years of experience across cloud infrastructure, automation, and enterprise communications. I specialise in designing and managing secure, scalable, and cost-efficient cloud environments across AWS and Azure.",
-                    "My expertise includes Infrastructure as Code (Terraform, Ansible), container orchestration (Kubernetes, EKS, AKS), and CI/CD automation using Jenkins and Helm, with a strong focus on reliability and performance.",
-                    "I also bring hands-on experience in VoIP and Unified Communications, including Avaya Aura, Session Border Controllers (SBCs), SIP, RTP/SRTP, and enterprise telephony integrations."
+                    "Former DevOps Engineer at **Zoom**, with a background in **Avaya enterprise communications**, specializing in cloud infrastructure, deployment automation, and the reliability of real-time communication platforms.",
+                    "I bring hands-on production experience in AWS, Terraform, Jenkins, Ansible, Docker, and Kubernetes, alongside expertise in SIP, FreeSWITCH, OpenSIPS, and enterprise voice infrastructure.",
+                    "As a **Certified Kubernetes Administrator (CKA), Certified Kubernetes Security Specialist (CKS), and AWS Certified Solutions Architect – Associate**, I focus on building scalable, secure, and resilient infrastructure through automation and observability."
                 ]
             },
             skills: [
@@ -1824,7 +1826,7 @@
                     description: "Comprehensive showcase featuring Kubernetes 2048 Game Deployment using EKS Fargate, Enterprise Application Migration to AWS, Automated EBS Backup using Lambda, and S3 event-driven File Transfer Automation.",
                     tech: ["AWS", "EKS", "Lambda", "S3", "CloudWatch", "Fargate"],
                     image: "https://raw.githubusercontent.com/Ab-Cloud-dev/Ab-Cloud-dev.github.io/refs/heads/main/Screenshot_2.png",
-                    github: "https://github.com/Ab-Cloud-dev/AWS-Projects",
+                    github: "https://github.com/Ab-Cloud-dev/AWS-Projects/tree/main/3.%20EBS%20Snapshot%20Automation%20Using%20Lambda",
                     demo: ""
                 },
                 {
@@ -1856,7 +1858,7 @@
                     description: "A comprehensive migration project that moves a traditional multi-tier web application from on-premises infrastructure to AWS cloud using the lift-and-shift (rehosting) strategy. This approach minimizes application changes while immediately gaining cloud benefits like scalability, high availability, and managed infrastructure.",
                     tech: ["AWS", "EC2", "RDS", "CloudFormation", "Migration", "Lift-and-Shift"],
                     image: "https://github.com/user-attachments/assets/3fdab865-71ca-4349-8522-6b45190b8461",
-                    github: "https://github.com/Ab-Cloud-dev/AWS-Projects/blob/67ce59b524c7ba55b8337b91c2298073032135c7/2.%20vprofile-project-awsliftandshift/image-1.png",
+                    github: "VProfilehttps://github.com/Ab-Cloud-dev/AWS-Projects/tree/main/2.%20vprofile-project-awsliftandshift",
                     demo: ""
                 },
                 {
@@ -2081,8 +2083,8 @@
         }
 
         function populateHero() {
-            const { name, tagline, about } = PORTFOLIO_CONFIG.personal;
-            document.getElementById('hero-name').textContent = name;
+            const { greeting, tagline, about } = PORTFOLIO_CONFIG.personal;
+            document.getElementById('hero-name').textContent = greeting;
 
             function textElement(tag, text) {
                 const element = document.createElement(tag);
@@ -2093,9 +2095,15 @@
             document.getElementById('hero-tagline').replaceChildren(
                 ...tagline.map(role => textElement('span', role))
             );
-            document.getElementById('about-text').replaceChildren(
-                ...about.map(text => textElement('p', text))
-            );
+            const paragraphs = about.map(text => {
+                const paragraph = document.createElement('p');
+                // Keep the copy as plain text and render only paired **bold** markers.
+                text.split(/\*\*(.+?)\*\*/g).forEach((part, index) => {
+                    paragraph.append(index % 2 ? textElement('strong', part) : part);
+                });
+                return paragraph;
+            });
+            document.getElementById('about-text').replaceChildren(...paragraphs);
         }
 
         function populateSkills() {
