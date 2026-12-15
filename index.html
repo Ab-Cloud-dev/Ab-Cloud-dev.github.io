@@ -275,6 +275,76 @@
             width: 80%;
         }
 
+        .credentials-nav {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .credentials-nav > .nav-link {
+            padding-right: 0.25rem;
+        }
+
+        .credentials-toggle {
+            width: 2rem;
+            height: 2.5rem;
+            background: transparent;
+            border: 0;
+            border-radius: var(--radius-sm);
+            color: white;
+            cursor: pointer;
+        }
+
+        .credentials-toggle::after {
+            content: '';
+            display: inline-block;
+            width: 0.45rem;
+            height: 0.45rem;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform var(--transition-fast);
+        }
+
+        .credentials-toggle[aria-expanded="true"]::after {
+            transform: translateY(2px) rotate(225deg);
+        }
+
+        .credentials-menu {
+            position: absolute;
+            top: calc(100% + 0.375rem);
+            left: 50%;
+            transform: translateX(-50%);
+            list-style: none;
+            background: var(--secondary-color);
+            border: 1px solid var(--dark-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 0.375rem;
+            width: max-content;
+            z-index: 1;
+        }
+
+        .credentials-menu a {
+            display: block;
+            color: var(--dark-text);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            padding: 0.625rem 0.875rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .credentials-toggle:hover,
+        .credentials-menu a:is(:hover, :focus-visible) {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .navbar :focus-visible {
+            outline-color: var(--pipeline-blue);
+        }
+
         /* Dark Mode Toggle */
         .theme-toggle {
             background: rgba(16, 185, 129, 0.1);
@@ -311,6 +381,8 @@
             padding: var(--spacing-xs);
             transition: all var(--transition);
         }
+
+        .nav-toggle svg { display: block; }
 
         .nav-toggle:hover {
             background: var(--accent-color);
@@ -415,7 +487,7 @@
 
         /* === HERO - DevOps Pipeline Command Center === */
         .hero {
-            min-height: 100vh;
+            min-height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -424,7 +496,7 @@
             background-size: 200% 200%;
             animation: gradientShift 15s ease infinite;
             color: var(--white);
-            padding: calc(var(--nav-height) + 3rem) 0 3rem;
+            padding: calc(var(--nav-height) + var(--spacing-lg)) 0 2.5rem;
             margin-top: 0;
             position: relative;
             overflow: hidden;
@@ -527,7 +599,7 @@
             align-items: center;
             gap: var(--spacing-sm);
             flex-wrap: wrap;
-            margin-top: var(--spacing-md);
+            margin-top: var(--spacing-sm);
         }
 
         .btn {
@@ -588,7 +660,8 @@
 
         /* === SECTIONS - Pipeline Stages === */
         .section {
-            padding: var(--spacing-3xl) var(--page-gutter);
+            padding: var(--spacing-xl) var(--page-gutter);
+            scroll-margin-top: var(--nav-height);
             max-width: var(--max-width);
             margin: 0 auto;
             position: relative;
@@ -605,7 +678,7 @@
         #skills { --section-accent: #0d9488; }
         #experience { --section-accent: #2563eb; }
         #projects { --section-accent: #6366f1; }
-        #certifications { --section-accent: #0284c7; }
+        #credentials { --section-accent: #0284c7; }
         #testimonials { --section-accent: #8b5cf6; }
         #blog { --section-accent: #0891b2; }
         #contact { --section-accent: #059669; }
@@ -618,14 +691,14 @@
             letter-spacing: -0.02em;
             text-align: center;
             text-wrap: balance;
-            margin-bottom: clamp(2rem, 4vw, 4rem);
+            margin-bottom: var(--spacing-lg);
             color: var(--text-dark);
             color: color-mix(in srgb, var(--text-dark) 60%, var(--section-accent));
             position: relative;
             padding-bottom: var(--spacing-sm);
         }
 
-        :is(#certifications, #testimonials, #blog) .section-title {
+        :is(#credentials, #testimonials, #blog) .section-title {
             font-size: clamp(1.625rem, 2.85vw, 2.875rem);
         }
 
@@ -644,7 +717,7 @@
         /* === ABOUT === */
         .about-content {
             grid-area: bio;
-            margin-top: var(--spacing-md);
+            margin-top: var(--spacing-sm);
         }
 
         .about-text {
@@ -1005,31 +1078,62 @@
             transform: translateY(-2px);
         }
 
-        /* === CERTIFICATIONS === */
+        /* === CREDENTIALS === */
+        #credentials {
+            --credential-link: var(--primary-color);
+        }
+
+        body.dark-mode #credentials {
+            --credential-link: var(--pipeline-blue);
+        }
+
+        #credentials [role="region"], #certifications {
+            scroll-margin-top: calc(var(--nav-height) + var(--spacing-sm));
+        }
+
+        .credential-heading {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font: 700 clamp(1.25rem, 2vw, 1.625rem)/1.3 var(--font-heading);
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .credential-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
         .certs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: var(--spacing-md);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .cert-card, .education-card {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-slow);
         }
 
         .cert-card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: var(--white);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            contain: layout style;
-            border: 1px solid var(--border-light);
             text-align: center;
-            transition: all var(--transition-slow);
+            padding: var(--spacing-sm);
         }
 
-        .cert-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-2xl);
-            border-color: var(--primary-color);
+        :is(.cert-card, .education-card):is(:hover, :focus-within) {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--section-accent);
         }
 
         .cert-icon {
@@ -1053,10 +1157,6 @@
             transform: scale(1.1) rotate(5deg);
         }
 
-        .cert-card.kodekloud-cert {
-            padding: var(--spacing-sm);
-        }
-
         .cert-card.kodekloud-cert .cert-icon-img {
             width: 140px;
             height: 140px;
@@ -1065,27 +1165,22 @@
         .cert-name {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1.125rem;
+            font-size: 1.0625rem;
+            line-height: 1.35;
+            text-wrap: balance;
             margin-bottom: var(--spacing-xs);
             color: var(--text-dark);
         }
 
-        .cert-equivalency {
-            color: var(--text-secondary);
-            font-size: 0.9375rem;
-            line-height: 1.45;
-            margin-bottom: var(--spacing-xs);
-        }
-
         .cert-issuer {
-            color: var(--text-light);
+            color: var(--text-secondary);
             font-size: 0.875rem;
-            margin-bottom: var(--spacing-md);
+            margin-bottom: var(--spacing-xs);
         }
 
         .cert-verify {
             margin-top: auto;
-            color: var(--primary-color);
+            color: var(--credential-link);
             text-decoration: none;
             font-size: 0.875rem;
             font-weight: 600;
@@ -1097,9 +1192,169 @@
             transition: all var(--transition-fast);
         }
 
-        .cert-verify:hover {
+        .cert-verify:is(:hover, :focus-visible) {
             background: var(--primary-color);
             color: white;
+        }
+
+        #credentials :focus-visible {
+            outline-color: var(--credential-link);
+        }
+
+        .additional-credentials {
+            margin-top: var(--spacing-md);
+        }
+
+        .additional-credentials summary {
+            width: fit-content;
+            margin: 0 auto;
+            padding: 0.65rem 1rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--credential-link);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+        }
+
+        .additional-credentials summary:hover {
+            background: var(--bg-tertiary);
+        }
+
+        #additional-certifications, .learn-profile {
+            margin-top: var(--spacing-md);
+        }
+
+        .learn-profile {
+            text-align: center;
+            color: var(--credential-link);
+        }
+
+        .microsoft-learn-badge {
+            overflow-x: auto;
+        }
+
+        #academic-education {
+            margin-top: var(--spacing-xl);
+        }
+
+        #education-container {
+            display: grid;
+            gap: var(--spacing-sm);
+        }
+
+        .education-card {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            border-left: 4px solid var(--accent-color);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .degree-icon {
+            color: var(--credential-link);
+            flex: none;
+        }
+
+        .degree-info {
+            flex: 1;
+        }
+
+        .degree-info h4 {
+            margin: 0.25rem 0;
+            font: 700 clamp(1.0625rem, 1.5vw, 1.25rem)/1.35 var(--font-heading);
+            color: var(--text-dark);
+        }
+
+        .degree-meta, .degree-assessment {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .degree-meta strong { color: var(--credential-link); }
+
+        .degree-assessment { margin-top: 0.75rem; }
+
+        .degree-equivalency {
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-md);
+            background: rgba(16, 185, 129, 0.1);
+            color: #047857;
+            font-weight: 600;
+        }
+
+        body.dark-mode .degree-equivalency { color: #6ee7b7; }
+
+        .degree-credential {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            border-left: 1px solid var(--border-color);
+            padding-left: var(--spacing-md);
+        }
+
+        .degree-credential img {
+            width: 5rem;
+            height: 5rem;
+            object-fit: contain;
+        }
+
+        @media (min-width: 1540px) {
+            #certifications-container { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 900px) {
+            .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .education-card {
+                padding: var(--spacing-sm);
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .degree-icon { width: 1.75rem; }
+            .degree-info { flex-basis: calc(100% - 2.5rem); }
+            .degree-meta { column-gap: 0.625rem; }
+            .degree-assessment { gap: 0.5rem; }
+            .degree-credential {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                border: 0;
+                padding: 0.75rem 0 0;
+                border-top: 1px solid var(--border-color);
+            }
+            .degree-credential img { width: 3.5rem; height: 3.5rem; }
+        }
+
+        @media (max-width: 560px) {
+            .certs-grid { grid-template-columns: 1fr; }
+            .cert-card {
+                display: grid;
+                grid-template-columns: 24% minmax(0, 1fr);
+                gap: 0.25rem 0.75rem;
+                text-align: left;
+                justify-items: start;
+                overflow-wrap: anywhere;
+            }
+            .cert-card .cert-icon, .cert-card .cert-icon-img,
+            .cert-card.kodekloud-cert .cert-icon-img {
+                grid-row: 1 / 4;
+                width: 100%;
+                height: auto;
+                margin: 0;
+            }
+            .cert-name, .cert-issuer { margin: 0; }
+            .cert-card .cert-verify { padding-inline: 0.25rem; }
         }
 
         /* === TESTIMONIALS === */
@@ -1130,22 +1385,28 @@
 
         /* === BLOG === */
         .blog-list {
-            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--spacing-sm);
+            max-width: 72rem;
             margin: 0 auto;
         }
 
         .blog-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-content: start;
+            gap: var(--spacing-xs) var(--spacing-sm);
             background: var(--white);
-            padding: var(--spacing-xl);
+            padding: var(--spacing-md);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-md);
             contain: layout style;
             border: 1px solid var(--border-light);
-            margin-bottom: var(--spacing-lg);
             transition: all var(--transition-slow);
         }
 
-        .blog-item:hover {
+        .blog-item:is(:hover, :focus-within) {
             transform: translateY(-4px);
             box-shadow: var(--shadow-xl);
             border-color: var(--primary-color);
@@ -1156,7 +1417,21 @@
             color: var(--primary-color);
             font-size: 1.5rem;
             font-weight: 700;
-            margin-bottom: var(--spacing-xs);
+            line-height: 1.3;
+            text-wrap: balance;
+        }
+
+        .blog-meta {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding-top: 0.25rem;
+        }
+
+        .blog-excerpt {
+            grid-column: 1 / -1;
+            line-height: 1.5;
+            color: var(--text-secondary);
         }
 
         .blog-title a {
@@ -1167,6 +1442,10 @@
 
         .blog-title a:hover {
             color: var(--primary-hover);
+        }
+
+        body.dark-mode .blog-title a {
+            color: var(--pipeline-blue);
         }
 
         /* === CONTACT === */
@@ -1215,6 +1494,7 @@
 
         .contact-item a {
             color: var(--primary-color);
+            overflow-wrap: anywhere;
             text-decoration: none;
             font-weight: 600;
             transition: color var(--transition-fast);
@@ -1313,6 +1593,10 @@
 
         /* === RESPONSIVE === */
         @media (max-width: 1250px) {
+            .section {
+                padding-block: 2.5rem;
+            }
+
             .hero-tagline {
                 flex-direction: column;
             }
@@ -1339,6 +1623,55 @@
             }
         }
 
+        @media (max-width: 980px) {
+            .nav-menu {
+                position: fixed;
+                visibility: hidden;
+                left: -100%;
+                top: 100%;
+                flex-direction: column;
+                background: var(--secondary-color);
+                width: 100%;
+                max-height: calc(100dvh - var(--nav-height));
+                overflow-y: auto;
+                padding: var(--spacing-sm);
+                gap: 0;
+                box-shadow: var(--shadow-xl);
+                transition: left var(--transition), visibility 0s 250ms;
+                border-top: 1px solid rgba(56, 189, 248, 0.2);
+            }
+
+            .nav-menu.active {
+                left: 0;
+                visibility: visible;
+                transition-delay: 0s;
+            }
+
+            .nav-toggle, .nav-link {
+                display: block;
+            }
+
+            .credentials-nav {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .credentials-toggle {
+                width: 2.75rem;
+                height: 2.75rem;
+            }
+
+            .credentials-menu {
+                position: static;
+                transform: none;
+                width: 100%;
+                text-align: center;
+                background: var(--dark-bg);
+                box-shadow: none;
+            }
+        }
+
         @media (max-width: 768px) {
             :root {
                 --nav-height: 64px;
@@ -1346,29 +1679,8 @@
                 --spacing-4xl: 5rem;
             }
 
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: var(--nav-height);
-                flex-direction: column;
-                background: var(--secondary-color);
-                width: 100%;
-                padding: var(--spacing-lg);
-                box-shadow: var(--shadow-xl);
-                transition: left var(--transition);
-                border-top: 1px solid rgba(56, 189, 248, 0.2);
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-
-            .nav-toggle {
-                display: block;
-            }
-
             .hero {
-                padding: calc(var(--nav-height) + 2rem) 0 2rem;
+                padding-bottom: var(--spacing-lg);
             }
 
             .hero-content {
@@ -1402,10 +1714,6 @@
                 margin-top: 0.75rem;
             }
 
-            .about-content {
-                margin-top: var(--spacing-sm);
-            }
-
             .profile-photo {
                 border-radius: var(--radius-lg);
             }
@@ -1433,7 +1741,7 @@
 
             .projects-grid,
             .skills-grid,
-            .certs-grid,
+            .blog-list,
             .opensource-grid {
                 grid-template-columns: 1fr;
             }
@@ -1442,6 +1750,20 @@
                 width: 48px;
                 height: 48px;
                 font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .section {
+                padding-block: var(--spacing-lg);
+            }
+
+            .section-title {
+                margin-bottom: var(--spacing-md);
+            }
+
+            .blog-item {
+                padding: var(--spacing-sm);
             }
         }
 
@@ -1480,6 +1802,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
             *,
             *::before,
             *::after {
@@ -1502,18 +1826,28 @@
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
             <a href="#home" class="nav-logo" aria-label="Home">MA</a>
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <i class="fas fa-bars"></i>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18"/>
+                </svg>
             </button>
-            <ul class="nav-menu" role="menubar">
-                <li role="none"><a href="#home" class="nav-link" role="menuitem">Home</a></li>
-                <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
-                <li role="none"><a href="#experience" class="nav-link" role="menuitem">Experience</a></li>
-                <li role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
-                <li role="none"><a href="#certifications" class="nav-link" role="menuitem">Certifications</a></li>
-                <li role="none"><a href="#testimonials" class="nav-link" role="menuitem">Testimonials</a></li>
-                <li role="none"><a href="#blog" class="nav-link" role="menuitem">Blog</a></li>
-                <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+            <ul class="nav-menu" id="main-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="credentials-nav">
+                    <a href="#credentials" class="nav-link">Credentials</a>
+                    <button type="button" class="credentials-toggle" aria-label="Toggle credentials submenu"
+                            aria-expanded="false" aria-controls="credentials-menu"></button>
+                    <ul class="credentials-menu" id="credentials-menu" hidden>
+                        <li><a href="#professional-certifications">Professional Certifications</a></li>
+                        <li><a href="#academic-education">Academic Education</a></li>
+                    </ul>
+                </li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                 <i class="fas fa-moon"></i>
@@ -1562,14 +1896,14 @@
             </div>
         </section>
 
-        <section id="skills" class="section section-alt">
-            <h2 class="section-title animate-on-scroll fade-up">Skills &amp; Tools</h2>
-            <div class="skills-grid" id="skills-container"></div>
-        </section>
-
-        <section id="experience" class="section">
+        <section id="experience" class="section section-alt">
             <h2 class="section-title animate-on-scroll fade-up">Professional Experience</h2>
             <div class="timeline" id="experience-container"></div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title animate-on-scroll fade-up">Skills &amp; Tools</h2>
+            <div class="skills-grid" id="skills-container"></div>
         </section>
 
         <section id="projects" class="section section-alt">
@@ -1577,25 +1911,29 @@
             <div class="projects-grid" id="projects-container"></div>
         </section>
 
-        <section id="certifications" class="section">
-            <h2 class="section-title animate-on-scroll fade-up">Certifications &amp; Credentials</h2>
-            <div class="certs-grid" id="certifications-container"></div>
-
-            <div style="margin-top: var(--spacing-3xl); text-align: center;">
-                <h3 style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; color: var(--primary-color); margin-bottom: var(--spacing-lg);">
-                    <i class="fab fa-microsoft"></i> Microsoft Learn Achievements
-                </h3>
-                <div class="microsoft-learn-badge">
-                    <script src="https://learn.microsoft.com/en-us/users/abdullahmohammed-7189/card.js"></script>
-                </div>
-                <a href="https://learn.microsoft.com/en-us/users/abdullahmohammed-7189/"
-                   style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: var(--radius-md); background: var(--primary-color); color: white; text-decoration: none; font-weight: 600; transition: all var(--transition); margin-top: var(--spacing-md);"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='var(--shadow-lg)';"
-                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                    <i class="fas fa-external-link-alt"></i> View Full Profile
-                </a>
+        <section id="credentials" class="section" aria-labelledby="credentials-title" tabindex="-1">
+            <h2 id="credentials-title" class="section-title animate-on-scroll fade-up">Credentials</h2>
+            <div id="professional-certifications" role="region" aria-labelledby="certifications" tabindex="-1">
+                <h3 id="certifications" class="credential-heading">Professional Certifications</h3>
+                <div class="certs-grid" id="certifications-container"></div>
+                <details class="additional-credentials">
+                    <summary>View Additional Credentials</summary>
+                    <div class="certs-grid" id="additional-certifications"></div>
+                    <div class="learn-profile">
+                        <h4><i class="fab fa-microsoft" aria-hidden="true"></i> Microsoft Learn Achievements</h4>
+                        <div class="microsoft-learn-badge">
+                            <script src="https://learn.microsoft.com/en-us/users/abdullahmohammed-7189/card.js"></script>
+                        </div>
+                        <a href="https://learn.microsoft.com/en-us/users/abdullahmohammed-7189/"
+                           class="cert-verify" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Full Profile
+                        </a>
+                    </div>
+                </details>
+            </div>
+            <div id="academic-education" role="region" aria-labelledby="education-title" tabindex="-1">
+                <h3 id="education-title" class="credential-heading">Academic Education</h3>
+                <div id="education-container"></div>
             </div>
         </section>
 
@@ -1741,7 +2079,7 @@
                     date: "July 2026 – December 2026",
                     title: "DevOps Engineer",
                     company: "Zoom",
-                    location: "Hyderabad",
+                    location: "Remote",
                     highlights: [
                         "Deployed containerised Zoom Phone services, including customised FreeSWITCH, OpenSIPS, etcd and Redis Docker images across production and pre-production environments.",
                         "Executed controlled production rollouts by monitoring live call volumes and redirecting SIP traffic to redundant service pairs to minimise service disruption.",
@@ -1783,7 +2121,7 @@
                     date: "July 2017 - December 2018",
                     title: "Technical Analyst",
                     company: "Goldstone Technologies Limited (BlueJeans Networks)",
-                    location: "Remote",
+                    location: "Hyderabad",
                     highlights: [
                         "Integrated enterprise video conferencing systems with BlueJeans Network platform",
                         "Diagnosed video/audio quality issues using Wireshark and WebRTC logs",
@@ -1795,7 +2133,7 @@
                     date: "April 2016 - February 2017",
                     title: "System Engineer",
                     company: "Foray Software Private Limited (TCS - ICICI LOMBARD)",
-                    location: "Mumbai",
+                    location: "Hyderabad",
                     highlights: [
                         "Managed 100+ production servers across Windows and UNIX platforms",
                         "Implemented HP OpenView monitoring reducing detection time by 40%",
@@ -1888,18 +2226,8 @@
             ],
             certifications: [
                 {
-                    name: "M.Tech in Computer Science",
-                    equivalency: "Equivalent to a Canadian master’s degree",
-                    issuer: "World Education Services (WES)",
-                    code: "",
-                    icon: "certs-icons/Verified International Academic Qualifications.png",
-                    iconAlt: "WES Verified International Academic Qualifications",
-                    verifyUrl: "https://www.credly.com/users/abdullah-cert",
-                    linkLabel: "View Credly profile"
-                },
-                {
                     name: "Certified Kubernetes Administrator",
-                    issuer: " The Linux Foundation",
+                    issuer: "The Linux Foundation",
                     code: "CKA",
                     icon: "certs-icons/cka-certified-kubernetes-administrator.png",
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
@@ -1912,6 +2240,20 @@
                     verifyUrl: "https://www.credly.com/badges/9e553b56-31cc-4f23-ab83-54611cdce88d/public_url"
                 },
                 {
+                    name: "AWS Certified Solutions Architect – Associate",
+                    issuer: "Amazon Web Services",
+                    code: "SAA-C03",
+                    icon: "certs-icons/AWS Certified Solutions Architect – Associate.png",
+                    verifyUrl: "https://www.credly.com/users/abdullah-cert"
+                },
+                {
+                    name: "Microsoft Certified: Azure Administrator Associate",
+                    issuer: "Microsoft",
+                    code: "AZ-104",
+                    icon: "certs-icons/azure-administrator-associate.png",
+                    verifyUrl: "https://www.credly.com/users/abdullah-cert"
+                },
+                {
                     name: "HashiCorp Certified: Terraform Associate (003)",
                     issuer: "HashiCorp",
                     code: "003",
@@ -1919,12 +2261,14 @@
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
                 },
                 {
-                    name: "AWS Certified Solutions Architect – Associate",
-                    issuer: "Amazon Web Services",
-                    code: "SAA-C03",
-                    icon: "certs-icons/AWS Certified Solutions Architect – Associate.png",
+                    name: "PCEP™ – Certified Entry-Level Python Programmer",
+                    issuer: "Python Institute",
+                    code: "PCEP-30-02",
+                    icon: "certs-icons/pcep-30-02.png",
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
-                },
+                }
+            ],
+            additionalCertifications: [
                 {
                     name: "Well-Architected Proficient",
                     issuer: "Amazon Web Services",
@@ -1937,13 +2281,6 @@
                     issuer: "Amazon Web Services",
                     code: "",
                     icon: "certs-icons/AWS Educate Introduction to Generative AI - Training Badge.png",
-                    verifyUrl: "https://www.credly.com/users/abdullah-cert"
-                },
-                {
-                    name: "PCEP™ – Certified Entry-Level Python Programmer",
-                    issuer: "Python Institute",
-                    code: "PCEP-30-02",
-                    icon: "certs-icons/PCEP™ – Certified Entry-Level Python Programmer.png",
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
                 },
                 {
@@ -1989,13 +2326,6 @@
                     verifyUrl: "https://www.credly.com/users/abdullah-cert"
                 },
                 {
-                    name: "Microsoft Certified: Azure Administrator Associate",
-                    issuer: "Microsoft",
-                    code: "AZ-104",
-                    icon: "certs-icons/azure-administrator-associate.png",
-                    verifyUrl: "https://www.credly.com/users/abdullah-cert"
-                },
-                {
                     name: "CCNA Routing and Switching",
                     issuer: "Cisco",
                     code: "",
@@ -2035,6 +2365,27 @@
                     isKodekloud: true
                 }
             ],
+            education: [
+                {
+                    degree: "Master of Technology (M.Tech) in Computer Science",
+                    university: "Jawaharlal Nehru Technological University Hyderabad (JNTUH)",
+                    location: "Hyderabad, India",
+                    duration: "2014 – 2017",
+                    evaluation: {
+                        canadianEquivalency: "Master's Degree",
+                        evaluator: "World Education Services (WES)",
+                        badge: "certs-icons/Verified International Academic Qualifications.png",
+                        badgeAlt: "WES Verified International Academic Qualifications",
+                        profileUrl: "https://www.credly.com/users/abdullah-cert"
+                    }
+                },
+                {
+                    degree: "Bachelor's Degree in Electronics and Communication Engineering (ECE)",
+                    university: "Jawaharlal Nehru Technological University Hyderabad (JNTUH)",
+                    location: "Hyderabad, India",
+                    duration: "2010 – 2014"
+                }
+            ],
             blog: [
                 {
                     title: "100 Days of DevOps: My Learning Journey",
@@ -2063,7 +2414,6 @@
             ],
             contact: {
                 email: "mohammed.abdullah700@gmail.com",
-                location: "Hyderabad, India",
                 linkedin: "https://www.linkedin.com/in/ab-cloud-dev/",
                 github: "https://github.com/Ab-Cloud-dev",
                 website: "https://ab-cloud-dev.github.io"
@@ -2174,30 +2524,65 @@
             });
         }
 
-        function populateCertifications() {
-            const container = document.getElementById('certifications-container');
-            container.innerHTML = '';
-            PORTFOLIO_CONFIG.certifications.forEach((cert, index) => {
-                const certCard = document.createElement('div');
+        function populateCertifications(containerId, certifications) {
+            const container = document.getElementById(containerId);
+            container.replaceChildren();
+            certifications.forEach((cert, index) => {
+                const certCard = document.createElement('article');
                 certCard.className = cert.isKodekloud ? 'cert-card kodekloud-cert animate-on-scroll fade-scale' : 'cert-card animate-on-scroll fade-scale';
-                certCard.style.transitionDelay = `${index * 50}ms`;
+                certCard.style.transitionDelay = `${(index % 6) * 50}ms`;
 
                 const iconHtml = cert.icon
-                    ? `<img src="${escapeHtml(cert.icon)}" alt="${escapeHtml(cert.iconAlt || cert.name + ' certification')}" class="cert-icon-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">`
+                    ? `<img src="${escapeHtml(cert.icon)}" alt="" class="cert-icon-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">`
                     : '';
 
                 certCard.innerHTML = `
                     ${iconHtml}
                     <div class="cert-icon" style="${cert.icon ? 'display: none;' : ''}"><i class="fas fa-certificate"></i></div>
-                    <div class="cert-name">${escapeHtml(cert.name)}</div>
-                    ${cert.equivalency ? `<div class="cert-equivalency">${escapeHtml(cert.equivalency)}</div>` : ''}
-                    <div class="cert-issuer">${cert.equivalency ? 'Evaluated by ' : ''}${escapeHtml(cert.issuer)}${cert.code ? ' | ' + escapeHtml(cert.code) : ''}</div>
-                    <a href="${escapeHtml(cert.verifyUrl)}" class="cert-verify" target="_blank" rel="noopener noreferrer">
-                        <i class="fas ${cert.linkLabel ? 'fa-external-link-alt' : 'fa-check-circle'}" aria-hidden="true"></i> ${escapeHtml(cert.linkLabel || 'Verify')}
+                    <h4 class="cert-name">${escapeHtml(cert.name)}</h4>
+                    <div class="cert-issuer">${escapeHtml(cert.issuer)}${cert.code ? ' | ' + escapeHtml(cert.code) : ''}</div>
+                    <a href="${escapeHtml(cert.verifyUrl)}" class="cert-verify" target="_blank" rel="noopener noreferrer"
+                       aria-label="Verify ${escapeHtml(cert.name)}">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> Verify
                     </a>
                 `;
                 container.appendChild(certCard);
             });
+        }
+
+        function populateEducation() {
+            const container = document.getElementById('education-container');
+            container.replaceChildren();
+            for (const { degree, university, location, duration, evaluation } of PORTFOLIO_CONFIG.education) {
+                const card = document.createElement('article');
+                card.className = 'education-card animate-on-scroll fade-up';
+                card.innerHTML = `
+                    <svg class="degree-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path d="m1 9 11-5 11 5-11 5L1 9Zm5 2.3V17q6 5 12 0v-5.7M22 10v6"/>
+                    </svg>
+                    <div class="degree-info">
+                        <div class="degree-meta"><strong>${escapeHtml(duration)}</strong> <span>${escapeHtml(location)}</span></div>
+                        <h4>${escapeHtml(degree)}</h4>
+                        <p>${escapeHtml(university)}</p>
+                        ${evaluation ? `
+                            <div class="degree-assessment">
+                                <span class="degree-equivalency">Canadian equivalency: ${escapeHtml(evaluation.canadianEquivalency)}</span>
+                                <span>Evaluated by ${escapeHtml(evaluation.evaluator)}</span>
+                            </div>` : ''}
+                    </div>
+                    ${evaluation ? `
+                        <div class="degree-credential">
+                            <img src="${escapeHtml(evaluation.badge)}" alt="${escapeHtml(evaluation.badgeAlt)}">
+                            <a class="cert-verify" href="${escapeHtml(evaluation.verifyUrl || evaluation.profileUrl)}"
+                               target="_blank" rel="noopener noreferrer">
+                                ${evaluation.verifyUrl ? 'View WES Credential' : 'View Credly Profile'}
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>` : ''}
+                `;
+                container.appendChild(card);
+            }
         }
 
         function populateBlog() {
@@ -2227,7 +2612,6 @@
             container.innerHTML = '';
             const contactItems = [
                 { icon: 'fas fa-envelope', value: PORTFOLIO_CONFIG.contact.email, link: `mailto:${PORTFOLIO_CONFIG.contact.email}` },
-                { icon: 'fas fa-map-marker-alt', value: PORTFOLIO_CONFIG.contact.location, link: '' },
                 { icon: 'fab fa-linkedin', value: 'LinkedIn', link: PORTFOLIO_CONFIG.contact.linkedin },
                 { icon: 'fab fa-github', value: 'GitHub', link: PORTFOLIO_CONFIG.contact.github }
             ];
@@ -2263,20 +2647,72 @@
             document.getElementById('footer-name').textContent = PORTFOLIO_CONFIG.personal.name;
         }
 
-        function initMobileMenu() {
+        function initNavigation() {
+            const navbar = document.querySelector('.navbar');
             const navToggle = document.querySelector('.nav-toggle');
             const navMenu = document.querySelector('.nav-menu');
-            const navLinks = document.querySelectorAll('.nav-link');
+            const group = document.querySelector('.credentials-nav');
+            const toggle = group.querySelector('button');
+            const submenu = document.getElementById('credentials-menu');
+            const links = [...submenu.querySelectorAll('a')];
+
+            function setSubmenu(open) {
+                toggle.setAttribute('aria-expanded', String(open));
+                submenu.hidden = !open;
+            }
+
+            function closeNavigation() {
+                setSubmenu(false);
+                navMenu.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+
             navToggle.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-                navToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+                if (navMenu.classList.contains('active')) {
+                    closeNavigation();
+                } else {
+                    navMenu.classList.add('active');
+                    navToggle.setAttribute('aria-expanded', 'true');
+                }
             });
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    navMenu.classList.remove('active');
-                    navToggle.setAttribute('aria-expanded', 'false');
-                });
+
+            toggle.addEventListener('click', () => setSubmenu(submenu.hidden));
+            group.addEventListener('keydown', event => {
+                const index = links.indexOf(event.target);
+                let next;
+                switch (event.key) {
+                    case 'ArrowDown': next = (index + 1) % links.length; break;
+                    case 'ArrowUp': next = index <= 0 ? links.length - 1 : index - 1; break;
+                    case 'Home': next = 0; break;
+                    case 'End': next = links.length - 1; break;
+                    default: return;
+                }
+                event.preventDefault();
+                setSubmenu(true);
+                links[next].focus();
             });
+            navbar.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                if (!submenu.hidden) {
+                    setSubmenu(false);
+                    toggle.focus();
+                } else if (navMenu.classList.contains('active')) {
+                    closeNavigation();
+                    navToggle.focus();
+                }
+            });
+            document.addEventListener('focusin', event => {
+                if (!group.contains(event.target)) setSubmenu(false);
+                if (!navbar.contains(event.target)) closeNavigation();
+            });
+            document.addEventListener('click', event => {
+                if (event.target.closest('.navbar a') || !navbar.contains(event.target)) {
+                    closeNavigation();
+                } else if (!group.contains(event.target)) {
+                    setSubmenu(false);
+                }
+            });
+            window.matchMedia('(max-width: 980px)').addEventListener('change', closeNavigation);
         }
 
         function initNavbarScroll() {
@@ -2286,39 +2722,26 @@
             });
         }
 
-        function initSmoothScroll() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        const navHeight = document.querySelector('.navbar').offsetHeight;
-                        window.scrollTo({
-                            top: target.offsetTop - navHeight,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        }
-
         function initScrollAnimations() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
+            function reveal(entries, observer) {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('animated');
                         observer.unobserve(entry.target);
                     }
                 });
-            }, observerOptions);
+            }
+
+            const observer = new IntersectionObserver(reveal, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            // Account for the first heading's 40px fade-up offset below the hero.
+            const headingObserver = new IntersectionObserver(reveal, { rootMargin: '0px 0px 40px' });
 
             document.querySelectorAll('.animate-on-scroll').forEach(element => {
-                observer.observe(element);
+                const trigger = element.matches('#home + .section .section-title') ? headingObserver : observer;
+                trigger.observe(element);
             });
         }
 
@@ -2334,7 +2757,7 @@
                         if (active) active.classList.add('active');
                     }
                 });
-            }, { threshold: 0.35 });
+            }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
 
             sections.forEach(section => observer.observe(section));
         }
@@ -2381,17 +2804,18 @@
             // Tier 1 — above-the-fold, runs immediately
             populateHero();
             initDarkMode();
-            initMobileMenu();
+            initNavigation();
             initNavbarScroll();
-            initSmoothScroll();
             initVisibilityPause();
 
             // Tier 2 — below-fold, deferred to idle time
             const runBelowFold = () => {
-                populateSkills();
                 populateExperience();
+                populateSkills();
                 populateProjects();
-                populateCertifications();
+                populateCertifications('certifications-container', PORTFOLIO_CONFIG.certifications);
+                populateCertifications('additional-certifications', PORTFOLIO_CONFIG.additionalCertifications);
+                populateEducation();
                 populateBlog();
                 populateContact();
                 populateSocialLinks();
@@ -2400,7 +2824,10 @@
                 initActiveNav();
             };
 
-            if ('requestIdleCallback' in window) {
+            // Populate anchor targets before the browser resolves a direct link.
+            if (location.hash) {
+                runBelowFold();
+            } else if ('requestIdleCallback' in window) {
                 requestIdleCallback(runBelowFold, { timeout: 2000 });
             } else {
                 setTimeout(runBelowFold, 0);
