@@ -85,7 +85,6 @@
             --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #1E3A8A 100%);
             --gradient-card: linear-gradient(180deg, rgba(16,185,129,0.05) 0%, transparent 100%);
             --gradient-shine: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent);
-            --gradient-pipeline: linear-gradient(90deg, #10B981 0%, #38BDF8 50%, #F59E0B 100%);
 
             /* Shadows */
             --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -120,7 +119,8 @@
 
             /* Layout */
             --nav-height: 72px;
-            --max-width: 1200px;
+            --max-width: 104rem;
+            --page-gutter: clamp(1.25rem, 4vw, 4rem);
 
             /* Typography - Technical & Modern */
             --font-heading: 'Raleway', sans-serif;
@@ -206,7 +206,7 @@
         .nav-container {
             max-width: var(--max-width);
             margin: 0 auto;
-            padding: 0 var(--spacing-lg);
+            padding: 0 var(--page-gutter);
             height: 100%;
             display: flex;
             justify-content: space-between;
@@ -367,22 +367,10 @@
             50% { transform: translateY(-30px) scale(1.1); opacity: 0.5; }
         }
 
-        /* Pipeline Flow Animation */
-        @keyframes pipelineFlow {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
         /* Node Blink Animation */
         @keyframes nodeBlink {
             0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent-color); }
             50% { opacity: 0.3; box-shadow: 0 0 5px var(--accent-color); }
-        }
-
-        /* Glow Effect */
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
-            50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
         }
 
         /* Data Stream Animation */
@@ -436,8 +424,7 @@
             background-size: 200% 200%;
             animation: gradientShift 15s ease infinite;
             color: var(--white);
-            text-align: center;
-            padding: var(--spacing-3xl) var(--spacing-lg);
+            padding: calc(var(--nav-height) + 3rem) 0 3rem;
             margin-top: 0;
             position: relative;
             overflow: hidden;
@@ -471,70 +458,79 @@
         }
 
         .hero-content {
-            max-width: 900px;
+            width: min(100%, var(--max-width));
+            padding-inline: var(--page-gutter);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 32%;
+            grid-template-areas:
+                "identity portrait"
+                "bio portrait"
+                "actions portrait";
+            column-gap: clamp(2rem, 4.5vw, 5rem);
             position: relative;
             z-index: 2;
             animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .profile-photo {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            border: 4px solid var(--accent-color);
-            will-change: transform;
-            box-shadow:
-                0 0 0 8px rgba(16, 185, 129, 0.2),
-                var(--shadow-2xl);
-            margin-bottom: var(--spacing-lg);
-            object-fit: cover;
-            object-position: center top;
-            transition: all var(--transition-slow);
-            animation: glow 3s ease-in-out infinite;
+        .hero-identity {
+            grid-area: identity;
         }
 
-        .profile-photo:hover {
-            transform: scale(1.05) translateY(-8px);
-            box-shadow:
-                0 0 0 12px rgba(16, 185, 129, 0.3),
-                0 0 40px rgba(16, 185, 129, 0.6);
-            border-color: var(--accent-alt);
+        .profile-photo {
+            grid-area: portrait;
+            align-self: center;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: var(--radius-xl);
+            box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.09), var(--shadow-2xl);
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .profile-photo-placeholder {
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 3rem;
         }
 
         .hero h1 {
             font-family: var(--font-heading);
-            font-size: 4rem;
-            font-weight: 900;
+            font-size: clamp(2rem, 4.75vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
             letter-spacing: -0.03em;
-            margin-bottom: var(--spacing-sm);
-            text-shadow:
-                0 2px 4px rgba(0, 0, 0, 0.3),
-                0 0 20px rgba(16, 185, 129, 0.3);
-            background: linear-gradient(135deg, #FFFFFF 0%, var(--accent-color) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #fff;
         }
 
         .hero-tagline {
-            font-size: 1.5rem;
-            font-weight: 400;
-            line-height: 1.6;
-            margin-bottom: var(--spacing-xl);
-            opacity: 0.95;
-            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 0.2rem;
+            margin-top: 0.5rem;
+            font-size: clamp(0.875rem, 1.07vw, 1.125rem);
+            font-weight: 600;
+            line-height: 1.35;
+            color: #6ee7b7;
+        }
+
+        .hero-tagline span + span {
+            margin-left: 0.6em;
+            padding-left: 0.6em;
+            border-left: 1px solid rgba(255, 255, 255, 0.35);
         }
 
         .cta-buttons {
+            grid-area: actions;
             display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-sm);
             flex-wrap: wrap;
-            margin-top: var(--spacing-lg);
+            margin-top: var(--spacing-md);
         }
 
         .btn {
-            padding: 0.875rem 2rem;
+            padding: 0.625rem 1.25rem;
             border-radius: var(--radius-full);
             font-weight: 600;
             font-size: 0.9375rem;
@@ -578,8 +574,8 @@
 
         .btn-secondary {
             background: transparent;
-            border: 2px solid var(--accent-color);
-            color: var(--accent-color);
+            border: 2px solid #34d399;
+            color: #6ee7b7;
         }
 
         .btn-secondary:hover {
@@ -591,7 +587,7 @@
 
         /* === SECTIONS - Pipeline Stages === */
         .section {
-            padding: var(--spacing-4xl) var(--spacing-lg);
+            padding: var(--spacing-3xl) var(--page-gutter);
             max-width: var(--max-width);
             margin: 0 auto;
             position: relative;
@@ -605,16 +601,31 @@
             background: var(--dark-bg-secondary);
         }
 
+        #skills { --section-accent: #0d9488; }
+        #experience { --section-accent: #2563eb; }
+        #projects { --section-accent: #6366f1; }
+        #certifications { --section-accent: #0284c7; }
+        #testimonials { --section-accent: #8b5cf6; }
+        #blog { --section-accent: #0891b2; }
+        #contact { --section-accent: #059669; }
+
         .section-title {
             font-family: var(--font-heading);
-            font-size: 3rem;
+            font-size: clamp(1.75rem, 3.2vw, 3.25rem);
             font-weight: 800;
+            line-height: 1.2;
             letter-spacing: -0.02em;
             text-align: center;
-            margin-bottom: var(--spacing-3xl);
+            text-wrap: balance;
+            margin-bottom: clamp(2rem, 4vw, 4rem);
             color: var(--text-dark);
+            color: color-mix(in srgb, var(--text-dark) 60%, var(--section-accent));
             position: relative;
-            padding-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+        }
+
+        :is(#certifications, #testimonials, #blog) .section-title {
+            font-size: clamp(1.625rem, 2.85vw, 2.875rem);
         }
 
         .section-title::after {
@@ -623,28 +634,16 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
-            height: 5px;
-            background: var(--gradient-pipeline);
+            width: 1.75em;
+            height: 4px;
+            background: var(--section-accent);
             border-radius: var(--radius-full);
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-            animation: pipelineFlow 3s linear infinite;
-        }
-
-        body.dark-mode .section-title {
-            color: var(--dark-text);
         }
 
         /* === ABOUT === */
         .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        /* About content within hero section */
-        .hero .about-content {
-            margin: var(--spacing-xl) auto var(--spacing-lg) auto;
+            grid-area: bio;
+            margin-top: var(--spacing-md);
         }
 
         .about-text {
@@ -654,49 +653,36 @@
             margin-bottom: var(--spacing-lg);
         }
 
-        /* About text within hero section */
-        .hero .about-text {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: var(--spacing-md);
+        #about-text {
+            display: grid;
+            gap: clamp(0.875rem, 1.1vw, 1.125rem);
+            color: #cbd5e1;
+            font-size: clamp(1rem, 1.2vw, 1.1875rem);
+            line-height: 1.65;
+            text-wrap: pretty;
+        }
+
+        #about-text p:first-child {
+            color: #f8fafc;
+            font-size: clamp(1.0625rem, 1.32vw, 1.3125rem);
+            line-height: 1.55;
         }
 
         .resume-link {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-            padding: var(--spacing-sm) var(--spacing-lg);
-            border: 2px solid var(--primary-color);
-            border-radius: var(--radius-md);
-            transition: all var(--transition);
-            background: transparent;
+            gap: 0.625rem;
+            color: #10243b;
+            background: #d8eeff;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
         }
 
         .resume-link:hover {
-            background: var(--primary-color);
-            color: white;
+            background: #fff;
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
         }
 
-        /* Resume link within hero section - better visibility */
-        .hero .resume-link {
-            color: white;
-            border-color: white;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .hero .resume-link:hover {
-            background: white;
-            color: var(--primary-color);
-            border-color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        .cta-buttons .btn:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
         }
 
         /* === SKILLS === */
@@ -771,7 +757,7 @@
         /* === EXPERIENCE === */
         .timeline {
             position: relative;
-            max-width: 900px;
+            max-width: 72rem;
             margin: 0 auto;
         }
 
@@ -1277,19 +1263,17 @@
         }
 
         .open-to-work-badge {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 0.5rem;
-            background: transparent;
-            border: 2px solid var(--accent-color);
-            color: var(--accent-color);
-            padding: 0.875rem 2rem;
-            border-radius: var(--radius-full);
-            font-size: 0.9375rem;
-            font-weight: 600;
+            gap: 0.625rem;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+            line-height: 1.35;
+            font-weight: 500;
         }
 
         .badge-dot {
+            flex-shrink: 0;
             width: 8px;
             height: 8px;
             background: var(--accent-color);
@@ -1316,6 +1300,33 @@
         }
 
         /* === RESPONSIVE === */
+        @media (max-width: 1250px) {
+            .hero-tagline {
+                flex-direction: column;
+            }
+
+            .hero-tagline span + span {
+                border: 0;
+                margin: 0;
+                padding: 0;
+            }
+
+            .cta-buttons {
+                display: grid;
+                grid-template-columns: 1.15fr 1fr;
+                width: min(100%, 25rem);
+                gap: 0.75rem;
+            }
+
+            .cta-buttons .btn {
+                padding-inline: 0.5rem;
+            }
+
+            .open-to-work-badge {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 768px) {
             :root {
                 --nav-height: 64px;
@@ -1344,21 +1355,56 @@
                 display: block;
             }
 
+            .hero {
+                padding: calc(var(--nav-height) + 2rem) 0 2rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr min(26vw, 8rem);
+                grid-template-areas:
+                    "identity portrait"
+                    "tagline tagline"
+                    "bio bio"
+                    "actions actions";
+                column-gap: var(--spacing-sm);
+                align-items: center;
+            }
+
+            .hero-identity {
+                display: contents;
+            }
+
             .hero h1 {
-                font-size: 2.5rem;
+                grid-area: identity;
+                font-size: clamp(1.65rem, 8vw, 2.75rem);
+                align-self: end;
+            }
+
+            .open-to-work-badge {
+                font-size: 0.8125rem;
+                gap: 0.5rem;
             }
 
             .hero-tagline {
-                font-size: 1.125rem;
+                grid-area: tagline;
+                margin-top: 0.75rem;
+            }
+
+            .about-content {
+                margin-top: var(--spacing-sm);
             }
 
             .profile-photo {
-                width: 160px;
-                height: 160px;
+                border-radius: var(--radius-lg);
             }
 
-            .section-title {
-                font-size: 2rem;
+            .cta-buttons {
+                gap: var(--spacing-xs);
+            }
+
+            .btn {
+                font-size: 0.875rem;
+                gap: 0.375rem;
             }
 
             .timeline::before {
@@ -1384,6 +1430,17 @@
                 width: 48px;
                 height: 48px;
                 font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 359px) {
+            .cta-buttons {
+                grid-template-columns: 1.5fr 1fr;
+            }
+
+            .cta-buttons .btn {
+                font-size: 0.8125rem;
+                padding-inline: 0.25rem;
             }
         }
 
@@ -1467,20 +1524,24 @@
                     <i class="fas fa-user"></i>
                 </div>
 
-                <h1 id="hero-name"></h1>
-                <p class="hero-tagline" id="hero-tagline"></p>
+                <div class="hero-identity">
+                    <h1 id="hero-name"></h1>
+                    <p class="hero-tagline" id="hero-tagline"></p>
+                </div>
 
                 <div class="about-content">
-                    <p class="about-text" id="about-text"></p>
-                    <a href="Abdullah--Resume--.pdf" class="resume-link" download="Mohammed_Abdullah_Resume.pdf">
-                        <i class="fas fa-file-pdf"></i>
-                        Download Resume
-                    </a>
+                    <div id="about-text"></div>
                 </div>
 
                 <div class="cta-buttons">
                     <a href="#projects" class="btn btn-primary">See My Projects</a>
                     <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                    <a href="Abdullah--Resume--.pdf" class="btn resume-link" download="Mohammed_Abdullah_Resume.pdf">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+                        </svg>
+                        Download Resume
+                    </a>
                     <div class="open-to-work-badge">
                         <span class="badge-dot"></span>
                         Open to Opportunities
@@ -1594,8 +1655,16 @@
         const PORTFOLIO_CONFIG = {
             personal: {
                 name: "Mohammed Abdullah",
-                tagline: "Cloud Solutions Engineer | DevOps Engineer | Multi-Cloud Infrastructure Specialist",
-                about: "Customer-focused Cloud & DevOps Engineer with 6+ years specializing in cloud infrastructure, automation, and enterprise system administration. Proven expertise in deploying AWS/Azure solutions, automating infrastructure with Terraform/Ansible, and integrating unified communications platforms. Strong track record in incident resolution, security implementation, and managing virtualized environments."
+                tagline: [
+                    "Cloud Solutions & DevOps Engineer",
+                    "Multi-Cloud Infrastructure Specialist",
+                    "Enterprise VoIP & UCaaS Engineer"
+                ],
+                about: [
+                    "I'm a Cloud & DevOps Engineer with 7+ years of experience across cloud infrastructure, automation, and enterprise communications. I specialise in designing and managing secure, scalable, and cost-efficient cloud environments across AWS and Azure.",
+                    "My expertise includes Infrastructure as Code (Terraform, Ansible), container orchestration (Kubernetes, EKS, AKS), and CI/CD automation using Jenkins and Helm, with a strong focus on reliability and performance.",
+                    "I also bring hands-on experience in VoIP and Unified Communications, including Avaya Aura, Session Border Controllers (SBCs), SIP, RTP/SRTP, and enterprise telephony integrations."
+                ]
             },
             skills: [
                 {
@@ -1655,6 +1724,22 @@
                 }
             ],
             experience: [
+                {
+                    date: "July 2026 – December 2026",
+                    title: "DevOps Engineer",
+                    company: "Zoom",
+                    location: "Hyderabad",
+                    highlights: [
+                        "Deployed containerised Zoom Phone services, including customised FreeSWITCH, OpenSIPS, etcd and Redis Docker images across production and pre-production environments.",
+                        "Executed controlled production rollouts by monitoring live call volumes and redirecting SIP traffic to redundant service pairs to minimise service disruption.",
+                        "Executed CI/CD deployment workflows using Jenkins and Ansible across distributed Linux environments.",
+                        "Performed automated SIP call testing using Kamailio and targeted manual testing for post-deployment service validation.",
+                        "Investigated production incidents using Grafana and ELK Stack, correlating application logs and infrastructure metrics.",
+                        "Maintained Terraform-based Infrastructure as Code (IaC) configurations for AWS infrastructure.",
+                        "Analysed SIP signalling and call flows to troubleshoot call disconnections and voice quality issues.",
+                        "Collaborated with SysOps teams to perform Redis and Ubuntu upgrades, supporting infrastructure stability and reliability."
+                    ]
+                },
                 {
                     date: "August 2025 - February 2026",
                     title: " Infrastructure Engineer",
@@ -1982,12 +2067,21 @@
         }
 
         function populateHero() {
-            document.getElementById('hero-name').textContent = PORTFOLIO_CONFIG.personal.name;
-            document.getElementById('hero-tagline').textContent = PORTFOLIO_CONFIG.personal.tagline;
-        }
+            const { name, tagline, about } = PORTFOLIO_CONFIG.personal;
+            document.getElementById('hero-name').textContent = name;
 
-        function populateAbout() {
-            document.getElementById('about-text').textContent = PORTFOLIO_CONFIG.personal.about;
+            function textElement(tag, text) {
+                const element = document.createElement(tag);
+                element.textContent = text;
+                return element;
+            }
+
+            document.getElementById('hero-tagline').replaceChildren(
+                ...tagline.map(role => textElement('span', role))
+            );
+            document.getElementById('about-text').replaceChildren(
+                ...about.map(text => textElement('p', text))
+            );
         }
 
         function populateSkills() {
@@ -2263,7 +2357,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Tier 1 — above-the-fold, runs immediately
             populateHero();
-            populateAbout();
             initDarkMode();
             initMobileMenu();
             initNavbarScroll();
